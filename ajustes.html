@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <link rel="stylesheet" href="css/styles.css" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>RegInfo Manager - Ajustes</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#d9e4ea",
+                        "surface-container": "#e8eff3",
+                        "surface-container-low": "#f0f4f7",
+                        "surface-container-high": "#e1e9ee",
+                        "on-surface-variant": "#566166",
+                        "on-surface": "#2a3439",
+                        "primary-container": "#dbe1ff",
+                        "primary": "#0053db",
+                        "primary-dim": "#0048c1",
+                        "error": "#9f403d",
+                        "outline-variant": "#a9b4b9",
+                        "secondary-container": "#e1e2e9",
+                        "surface": "#f7f9fb",
+                        "secondary": "#5d5f64",
+                        "tertiary": "#5b5d78",
+                        "tertiary-container": "#ddddfe",
+                    },
+                    fontFamily: { headline: ["Manrope"], body: ["Inter"], label: ["Inter"] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-surface text-on-surface antialiased">
+
+    <!-- Contenedor de Toasts -->
+    <div id="toast-container" class="fixed top-20 right-6 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- TopNavBar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-sm flex justify-between items-center h-16 px-8 font-['Manrope'] antialiased">
+        <div class="flex items-center gap-3">
+            <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">RegInfo Manager</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-colors h-16 flex items-center"
+                    href="index.html">Home</a>
+                <a class="text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 h-16 flex items-center"
+                    href="#">Ajustes</a>
+            </div>
+            <div id="user-avatar"
+                class="w-8 h-8 rounded-full border-2 border-primary/30 bg-primary-container flex items-center justify-center text-primary font-bold text-sm">
+                A</div>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen pt-16">
+        <!-- SideNavBar -->
+        <aside
+            class="h-screen w-64 bg-slate-50 dark:bg-slate-950 border-r border-slate-200/50 fixed hidden md:flex flex-col pt-20 pb-8 px-4 font-['Inter'] text-sm tracking-wide">
+            <div class="mb-10 px-4">
+                <h2 class="text-lg font-extrabold text-blue-700 dark:text-blue-500">RIM Dashboard</h2>
+                <p class="text-xs text-on-surface-variant opacity-70" id="sidebar-username">Administrador</p>
+            </div>
+            <nav class="flex-1 space-y-2">
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:translate-x-1 transition-transform cursor-pointer"
+                    href="index.html">
+                    <span class="material-symbols-outlined">dashboard</span><span>Home</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 font-bold rounded-lg shadow-sm cursor-pointer"
+                    href="#">
+                    <span class="material-symbols-outlined">settings</span><span>Ajustes</span>
+                </a>
+            </nav>
+            <div class="mt-auto space-y-2">
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-slate-900 hover:translate-x-1 transition-transform cursor-pointer"
+                    href="#">
+                    <span class="material-symbols-outlined">contact_support</span><span>Ayuda</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-slate-900 hover:translate-x-1 transition-transform cursor-pointer"
+                    href="#">
+                    <span class="material-symbols-outlined">logout</span><span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="flex-1 md:ml-64 p-8 bg-surface">
+            <div class="max-w-2xl mx-auto space-y-8">
+
+                <div>
+                    <h1 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight mb-2">Ajustes</h1>
+                    <p class="text-on-surface-variant text-lg">Personaliza tu experiencia en RegInfo Manager.</p>
+                </div>
+
+                <!-- Perfil -->
+                <section class="bg-surface-container-lowest rounded-xl shadow-sm p-8 space-y-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-9 h-9 bg-primary-container flex items-center justify-center rounded-lg">
+                            <span class="material-symbols-outlined text-primary text-base">person</span>
+                        </div>
+                        <h2 class="font-headline text-xl font-bold">Perfil de Usuario</h2>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-on-surface-variant mb-2">Nombre de
+                            usuario</label>
+                        <div class="flex gap-3">
+                            <input id="username-input"
+                                class="flex-1 bg-surface-container-highest border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-t-lg transition-all px-4 py-3 text-on-surface"
+                                type="text" placeholder="Tu nombre..." />
+                            <button id="save-username"
+                                class="bg-primary hover:bg-primary-dim text-white font-semibold px-5 py-3 rounded-xl transition-all active:scale-95 flex items-center gap-2 whitespace-nowrap">
+                                <span class="material-symbols-outlined text-base">save</span>Guardar
+                            </button>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-2 opacity-70">Se muestra en la barra lateral y el
+                            avatar.</p>
+                    </div>
+                </section>
+
+                <!-- Apariencia -->
+                <section class="bg-surface-container-lowest rounded-xl shadow-sm p-8 space-y-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-9 h-9 bg-tertiary-container flex items-center justify-center rounded-lg">
+                            <span class="material-symbols-outlined text-tertiary text-base">palette</span>
+                        </div>
+                        <h2 class="font-headline text-xl font-bold">Apariencia</h2>
+                    </div>
+
+                    <!-- Modo oscuro -->
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-semibold text-on-surface">Modo Oscuro</p>
+                            <p class="text-sm text-on-surface-variant">Cambia entre tema claro y oscuro.</p>
+                        </div>
+                        <button id="dark-toggle" role="switch" aria-checked="false"
+                            class="relative inline-flex w-14 h-7 rounded-full transition-colors duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary/40 bg-surface-container-high dark:bg-primary">
+                            <span id="dark-thumb"
+                                class="pointer-events-none inline-block w-6 h-6 rounded-full bg-white shadow-sm transform transition-transform duration-300 ease-in-out translate-x-0.5 dark:translate-x-7 top-0.5 absolute"></span>
+                            <span class="sr-only">Activar modo oscuro</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Datos -->
+                <section class="bg-surface-container-lowest rounded-xl shadow-sm p-8 space-y-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-9 h-9 bg-red-50 flex items-center justify-center rounded-lg">
+                            <span class="material-symbols-outlined text-error text-base">storage</span>
+                        </div>
+                        <h2 class="font-headline text-xl font-bold">Datos</h2>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-semibold text-on-surface">Registros almacenados</p>
+                            <p class="text-sm text-on-surface-variant">En localStorage de este navegador.</p>
+                        </div>
+                        <span id="data-count" class="text-2xl font-headline font-bold text-on-surface">0</span>
+                    </div>
+
+                    <div class="border-t border-surface-container-high pt-4">
+                        <button id="clear-data"
+                            class="flex items-center gap-2 text-error font-semibold hover:bg-error/5 px-4 py-3 rounded-xl transition-colors text-sm">
+                            <span class="material-symbols-outlined text-base">delete_forever</span>
+                            Limpiar todos los registros
+                        </button>
+                        <p class="text-xs text-on-surface-variant mt-1 ml-4 opacity-70">Esta acción no se puede
+                            deshacer.</p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Navegación Móvil -->
+    <nav
+        class="fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-surface-container-high flex md:hidden items-center justify-around z-50">
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="index.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[10px]">Home</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-blue-600" href="#">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-[10px] font-bold">Ajustes</span>
+        </a>
+    </nav>
+
+    <script>
+        // Configuración 
+        const SETTINGS_KEY = "rim_settings";
+        const RECORDS_KEY = "rim_registros";
+
+        function getSettings() {
+            try { return { username: "Administrador", darkMode: false, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") }; }
+            catch { return { username: "Administrador", darkMode: false }; }
+        }
+        function saveSettings(partial) {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...getSettings(), ...partial }));
+        }
+
+        // Aplicar modo oscuro al cargar la página
+        const s = getSettings();
+        if (s.darkMode) document.documentElement.classList.add("dark");
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const s = getSettings();
+            document.getElementById("username-input").value = s.username !== "Administrador" ? s.username : "";
+            document.getElementById("sidebar-username").textContent = s.username;
+            document.getElementById("user-avatar").textContent = s.username.charAt(0).toUpperCase();
+            document.getElementById("dark-toggle").setAttribute("aria-checked", s.darkMode ? "true" : "false");
+            updateDataCount();
+
+            // Guardar nombre de usuario
+            document.getElementById("save-username").addEventListener("click", () => {
+                const val = document.getElementById("username-input").value.trim();
+                if (!val) { showToast("Ingresa un nombre válido.", "warning"); return; }
+                saveSettings({ username: val });
+                document.getElementById("sidebar-username").textContent = val;
+                document.getElementById("user-avatar").textContent = val.charAt(0).toUpperCase();
+                showToast("Nombre guardado correctamente.", "success");
+            });
+
+            // Cambiar modo oscuro
+            document.getElementById("dark-toggle").addEventListener("click", function () {
+                const isDark = document.documentElement.classList.toggle("dark");
+                saveSettings({ darkMode: isDark });
+                this.setAttribute("aria-checked", isDark ? "true" : "false");
+                showToast(isDark ? "Modo oscuro activado." : "Modo claro activado.", "info");
+            });
+
+            // Limpiar datos
+            document.getElementById("clear-data").addEventListener("click", () => {
+                const count = JSON.parse(localStorage.getItem(RECORDS_KEY) || "[]").length;
+                if (count === 0) { showToast("No hay registros que eliminar.", "info"); return; }
+                if (confirm(`¿Eliminar los ${count} registros? Esta acción no se puede deshacer.`)) {
+                    localStorage.removeItem(RECORDS_KEY);
+                    updateDataCount();
+                    showToast(`${count} registros eliminados.`, "info");
+                }
+            });
+        });
+
+        function updateDataCount() {
+            const count = JSON.parse(localStorage.getItem(RECORDS_KEY) || "[]").length;
+            document.getElementById("data-count").textContent = count.toLocaleString("es");
+        }
+
+        // Constructor de Toasts
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            const colors = { success: "bg-green-50 border-green-200 text-green-800", error: "bg-red-50 border-red-200 text-red-800", info: "bg-blue-50 border-blue-200 text-blue-800", warning: "bg-amber-50 border-amber-200 text-amber-800" };
+            const icons = { success: "check_circle", error: "error", info: "info", warning: "warning" };
+            const iconC = { success: "text-green-500", error: "text-red-500", info: "text-blue-500", warning: "text-amber-500" };
+            const t = document.createElement("div");
+            t.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-lg max-w-xs font-['Inter'] text-sm font-medium ${colors[type]} translate-x-full opacity-0 transition-all duration-300`;
+            t.innerHTML = `<span class="material-symbols-outlined text-lg ${iconC[type]}">${icons[type]}</span><span>${message}</span>`;
+            container.appendChild(t);
+            requestAnimationFrame(() => requestAnimationFrame(() => t.classList.remove("translate-x-full", "opacity-0")));
+            setTimeout(() => { t.classList.add("translate-x-full", "opacity-0"); setTimeout(() => t.remove(), 300); }, 3500);
+        }
+    </script>
+</body>
+
+</html>

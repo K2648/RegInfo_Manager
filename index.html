@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <link rel="stylesheet" href="css/styles.css" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>RegInfo Manager - Dashboard</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed": "#3a3c55",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#4f5257",
+                        "secondary-fixed-dim": "#d3d4da",
+                        "on-tertiary": "#fbf8ff",
+                        "inverse-on-surface": "#9a9d9f",
+                        "surface-container-highest": "#d9e4ea",
+                        "tertiary-container": "#ddddfe",
+                        "on-surface-variant": "#566166",
+                        "surface-dim": "#cfdce3",
+                        "on-primary-fixed-variant": "#0050d4",
+                        "on-tertiary-fixed-variant": "#565873",
+                        "surface-container": "#e8eff3",
+                        "on-surface": "#2a3439",
+                        "inverse-surface": "#0b0f10",
+                        "primary-dim": "#0048c1",
+                        "background": "#f7f9fb",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-low": "#f0f4f7",
+                        "surface-container-high": "#e1e9ee",
+                        "secondary": "#5d5f64",
+                        "secondary-container": "#e1e2e9",
+                        "on-background": "#2a3439",
+                        "surface-variant": "#d9e4ea",
+                        "primary-container": "#dbe1ff",
+                        "outline-variant": "#a9b4b9",
+                        "error": "#9f403d",
+                        "inverse-primary": "#618bff",
+                        "on-primary-container": "#0048bf",
+                        "on-error-container": "#752121",
+                        "on-tertiary-container": "#4c4e69",
+                        "secondary-dim": "#515358",
+                        "on-primary": "#f8f7ff",
+                        "tertiary-fixed-dim": "#cecfef",
+                        "on-secondary-fixed-variant": "#595b61",
+                        "error-dim": "#4e0309",
+                        "tertiary": "#5b5d78",
+                        "tertiary-dim": "#4f516c",
+                        "surface-tint": "#0053db",
+                        "surface": "#f7f9fb",
+                        "outline": "#717c82",
+                        "on-secondary": "#f8f8ff",
+                        "on-secondary-fixed": "#3d3f44",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary-fixed": "#003798",
+                        "on-error": "#fff7f6",
+                        "tertiary-fixed": "#ddddfe",
+                        "error-container": "#fe8983",
+                        "primary-fixed-dim": "#c7d3ff",
+                        "secondary-fixed": "#e1e2e9",
+                        "primary": "#0053db"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope"], body: ["Inter"], label: ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-surface text-on-surface antialiased">
+
+    <!-- Contenedor de Toasts -->
+    <div id="toast-container" class="fixed top-20 right-6 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Modal de Edición -->
+    <div id="edit-modal" class="hidden fixed inset-0 z-[90] flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/30 backdrop-blur-sm" id="modal-backdrop"></div>
+        <div class="relative bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-md mx-4 p-8 animate-modal">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-primary-container flex items-center justify-center rounded-lg">
+                        <span class="material-symbols-outlined text-primary text-base">edit</span>
+                    </div>
+                    <h3 class="font-headline text-lg font-bold text-on-surface">Editar Registro</h3>
+                </div>
+                <button id="close-modal" class="p-2 hover:bg-surface-container-low rounded-lg transition-colors">
+                    <span class="material-symbols-outlined text-on-surface-variant">close</span>
+                </button>
+            </div>
+            <form id="edit-form" class="space-y-4">
+                <input type="hidden" id="edit-id" />
+                <div>
+                    <label class="block text-sm font-semibold text-on-surface-variant mb-1">Nombre</label>
+                    <input id="edit-nombre"
+                        class="w-full bg-surface-container-highest border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-t-lg transition-all px-4 py-3 text-on-surface"
+                        type="text" />
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-on-surface-variant mb-1">Descripción</label>
+                    <textarea id="edit-descripcion"
+                        class="w-full bg-surface-container-highest border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-t-lg transition-all px-4 py-3 text-on-surface"
+                        rows="3"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-on-surface-variant mb-1">Fecha</label>
+                    <input id="edit-fecha"
+                        class="w-full bg-surface-container-highest border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-t-lg transition-all px-4 py-3 text-on-surface"
+                        type="date" />
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" id="cancel-edit"
+                        class="flex-1 border border-outline-variant text-on-surface-variant font-semibold py-3 rounded-xl hover:bg-surface-container transition-colors">Cancelar</button>
+                    <button type="submit"
+                        class="flex-1 bg-primary hover:bg-primary-dim text-white font-semibold py-3 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-base">save</span>Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header
+        class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-sm flex justify-between items-center h-16 px-8 font-['Manrope'] antialiased">
+        <div class="flex items-center gap-3">
+            <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">RegInfo Manager</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 h-16 flex items-center"
+                    href="index.html">Home</a>
+                <a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors h-16 flex items-center"
+                    href="ajustes.html">Ajustes</a>
+            </div>
+            <div class="flex items-center gap-4 ml-4">
+                <button class="p-2 hover:bg-slate-100/50 transition-colors rounded-full">
+                    <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+                </button>
+                <button class="p-2 hover:bg-slate-100/50 transition-colors rounded-full">
+                    <span class="material-symbols-outlined text-on-surface-variant">help_outline</span>
+                </button>
+                <div id="user-avatar"
+                    class="w-8 h-8 rounded-full border-2 border-primary/30 bg-primary-container flex items-center justify-center text-primary font-bold text-sm cursor-pointer"
+                    title="Ver perfil">A</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen pt-16">
+        <!-- Sidebar -->
+        <aside
+            class="h-screen w-64 bg-slate-50 dark:bg-slate-950 border-r border-slate-200/50 fixed hidden md:flex flex-col pt-20 pb-8 px-4 font-['Inter'] text-sm tracking-wide">
+            <div class="mb-10 px-4">
+                <h2 class="text-lg font-extrabold text-blue-700 dark:text-blue-500">Dashboard Principal</h2>
+                <p class="text-xs text-on-surface-variant opacity-70" id="sidebar-username">Administrador</p>
+            </div>
+            <nav class="flex-1 space-y-2">
+                <a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 font-bold rounded-lg shadow-sm cursor-pointer select-none transition-transform duration-200"
+                    href="index.html">
+                    <span class="material-symbols-outlined">dashboard</span><span>Home</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:translate-x-1 transition-transform duration-200 cursor-pointer select-none"
+                    href="ajustes.html">
+                    <span class="material-symbols-outlined">settings</span><span>Ajustes</span>
+                </a>
+            </nav>
+            <div class="mt-auto space-y-2">
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:translate-x-1 transition-transform cursor-pointer select-none"
+                    href="#">
+                    <span class="material-symbols-outlined">contact_support</span><span>Ayuda</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:translate-x-1 transition-transform cursor-pointer select-none"
+                    href="#">
+                    <span class="material-symbols-outlined">logout</span><span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="flex-1 md:ml-64 p-8 bg-surface">
+            <div class="max-w-6xl mx-auto space-y-12">
+
+                <!--Hero-->
+                <section
+                    class="flex flex-col md:flex-row justify-between items-end gap-4 border-b border-transparent pb-4">
+                    <div>
+                        <h1
+                            class="text-4xl font-headline font-extrabold text-on-surface tracking-tight leading-none mb-2">
+                            Resumen de Registros</h1>
+                        <p class="text-on-surface-variant font-body text-lg">Maneja y organiza registros de documentos
+                            con precisión.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="bg-surface-container-high px-4 py-2 rounded-xl flex items-center gap-2">
+                            <span id="total-count" class="text-3xl font-headline font-bold text-on-surface">0</span>
+                            <span
+                                class="text-xs text-on-surface-variant uppercase tracking-widest font-semibold">Registros
+                                Totales</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Formulario y Tabla -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- Formulario -->
+                    <section class="lg:col-span-4 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+                        <div class="flex items-center gap-3 mb-8">
+                            <div class="w-10 h-10 bg-primary-container flex items-center justify-center rounded-lg">
+                                <span class="material-symbols-outlined text-primary">add_circle</span>
+                            </div>
+                            <h3 class="font-headline text-xl font-bold">Nuevo Documento</h3>
+                        </div>
+                        <form id="registro-form" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-on-surface-variant mb-2">Nombre</label>
+                                <input id="form-nombre"
+                                    class="w-full bg-surface-container-highest border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-t-lg transition-all px-4 py-3 text-on-surface"
+                                    placeholder="Ingresa un título..." type="text" required />
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-on-surface-variant mb-2">Descripción</label>
+                                <textarea id="form-descripcion"
+                                    class="w-full bg-surface-container-highest border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-t-lg transition-all px-4 py-3 text-on-surface"
+                                    placeholder="Detalle brevemente..." rows="3" required></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-on-surface-variant mb-2">Fecha</label>
+                                <input id="form-fecha"
+                                    class="w-full bg-surface-container-highest border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-t-lg transition-all px-4 py-3 text-on-surface"
+                                    type="date" required />
+                            </div>
+                            <button
+                                class="w-full bg-primary hover:bg-primary-dim text-white font-semibold py-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2"
+                                type="submit">
+                                <span class="material-symbols-outlined text-lg">save</span>Guardar Documento
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- Tabla -->
+                    <section
+                        class="lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+                        <div
+                            class="p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-surface-container-low">
+                            <h3 class="font-headline text-xl font-bold">Registros Recientes</h3>
+                            <div class="flex items-center gap-3 w-full sm:w-auto">
+                                <div class="relative flex-1 sm:flex-none">
+                                    <span
+                                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-base">search</span>
+                                    <input id="search-input"
+                                        class="pl-9 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm focus:ring-2 focus:ring-primary/20 w-full sm:w-56 transition-all"
+                                        placeholder="Filtrar registros..." type="text" />
+                                </div>
+                                <button id="sort-btn"
+                                    class="p-2 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors"
+                                    title="Ordenar">
+                                    <span
+                                        class="material-symbols-outlined text-on-surface-variant text-base">sort</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto flex-1">
+                            <table class="w-full text-left border-collapse">
+                                <thead
+                                    class="bg-surface-container-low text-on-surface-variant text-xs font-bold uppercase tracking-widest">
+                                    <tr>
+                                        <th class="px-6 py-4 cursor-pointer hover:text-on-surface transition-colors"
+                                            data-sort="nombre">
+                                            Nombre <span
+                                                class="material-symbols-outlined text-xs align-middle">unfold_more</span>
+                                        </th>
+                                        <th class="px-6 py-4">Descripción</th>
+                                        <th class="px-6 py-4 cursor-pointer hover:text-on-surface transition-colors"
+                                            data-sort="fecha">
+                                            Fecha <span
+                                                class="material-symbols-outlined text-xs align-middle">unfold_more</span>
+                                        </th>
+                                        <th class="px-6 py-4 text-right">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-body" class="divide-y divide-surface-container-low/50">
+                                    <!-- Js renderiza filas aquí -->
+                                </tbody>
+                            </table>
+
+                            <!-- Estado vacío -->
+                            <div id="empty-state"
+                                class="hidden flex flex-col items-center justify-center py-20 text-center">
+                                <div
+                                    class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-4">
+                                    <span
+                                        class="material-symbols-outlined text-on-surface-variant text-3xl">inbox</span>
+                                </div>
+                                <p class="font-headline font-bold text-on-surface text-lg">Sin resultados</p>
+                                <p class="text-on-surface-variant text-sm mt-1">Agrega un nuevo registro o ajusta el
+                                    filtro.</p>
+                            </div>
+                        </div>
+
+                        <!-- Paginación -->
+                        <div
+                            class="p-6 flex justify-between items-center text-sm text-on-surface-variant border-t border-surface-container-low">
+                            <span id="pagination-info">Mostrando 0 registros</span>
+                            <div class="flex gap-2">
+                                <button id="btn-prev"
+                                    class="px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest transition-colors font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+                                    disabled>Anterior</button>
+                                <button id="btn-next"
+                                    class="px-4 py-2 rounded-lg bg-primary text-white font-semibold shadow-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary-dim transition-colors"
+                                    disabled>Siguiente</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Estadísticas Rápidas -->
+                <section class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-12">
+                    <div class="bg-primary/5 p-6 rounded-xl border border-primary/10">
+                        <div class="flex items-center justify-between mb-4">
+                            <span
+                                class="material-symbols-outlined text-primary bg-primary-container p-2 rounded-lg">trending_up</span>
+                            <span id="stat-badge"
+                                class="text-xs font-bold text-green-600 bg-green-100 px-2 py-1 rounded">Activo</span>
+                        </div>
+                        <h4 class="text-xs font-bold text-on-surface-variant uppercase mb-1 tracking-widest">Tasa de
+                            crecimiento</h4>
+                        <p id="stat-month" class="text-3xl font-headline font-extrabold">0 este mes</p>
+                    </div>
+                    <div class="bg-secondary-container/30 p-6 rounded-xl border border-secondary-container">
+                        <div class="flex items-center justify-between mb-4">
+                            <span
+                                class="material-symbols-outlined text-secondary bg-white p-2 rounded-lg">security</span>
+                            <span
+                                class="text-xs font-bold text-on-secondary-container bg-white px-2 py-1 rounded">Secured</span>
+                        </div>
+                        <h4 class="text-xs font-bold text-on-surface-variant uppercase mb-1 tracking-widest">Integridad
+                            de los Datos</h4>
+                        <p class="text-3xl font-headline font-extrabold">99.9%</p>
+                    </div>
+                    <div class="bg-tertiary-container/30 p-6 rounded-xl border border-tertiary-container">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="material-symbols-outlined text-tertiary bg-white p-2 rounded-lg">history</span>
+                        </div>
+                        <h4 class="text-xs font-bold text-on-surface-variant uppercase mb-1 tracking-widest">Última
+                            Sincronización</h4>
+                        <p id="last-sync" class="text-3xl font-headline font-extrabold">Ahora</p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Navegación Móvil -->
+    <nav
+        class="fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-surface-container-high flex md:hidden items-center justify-around z-50">
+        <a class="flex flex-col items-center gap-1 text-blue-600" href="index.html">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[10px] font-bold">Home</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-slate-400" href="ajustes.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-[10px] font-medium">Ajustes</span>
+        </a>
+    </nav>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
